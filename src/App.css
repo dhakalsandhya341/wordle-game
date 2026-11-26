@@ -1,0 +1,369 @@
+
+/* =========================
+   GLOBAL STYLING
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #0b1220;
+  color: #f1f5f9;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  text-align: center;
+  padding: 25px 20px;
+  border-bottom: 1px solid #26364d;
+  width: 100%;
+  background: linear-gradient(120deg, #101c32, #142b49);
+}
+
+.header h1 {
+  font-size: 36px;
+  letter-spacing: 5px;
+  margin: 0;
+  color: #67e8f9;
+  font-weight: 800;
+}
+
+.header p {
+  color: #94a3b8;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  padding: 25px 10px;
+  width: 100%;
+}
+
+/* =========================
+   GAME BOARD
+========================= */
+
+.game-board {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+}
+
+/* =========================
+   GAME TILES
+========================= */
+
+.tile {
+  width: 55px;
+  height: 55px;
+  border: 2px solid #33465f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 25px;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 7px;
+  color: #ffffff;
+  background: #172438;
+  transition: all 0.2s ease;
+}
+
+.tile.filled {
+  border-color: #38bdf8;
+  background: #1e354c;
+}
+
+/* =========================
+   WORDLE RESULT COLORS
+========================= */
+
+.tile.correct,
+.key.correct {
+  background: linear-gradient(145deg, #22c55e, #15803d);
+  border-color: #4ade80;
+  color: white;
+}
+
+.tile.present,
+.key.present {
+  background: linear-gradient(145deg, #facc15, #d97706);
+  border-color: #fde047;
+  color: #172033;
+}
+
+.tile.absent,
+.key.absent {
+  background: #293548;
+  border-color: #3c4b60;
+  color: #94a3b8;
+}
+
+/* =========================
+   VIRTUAL KEYBOARD
+========================= */
+
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 540px;
+  padding: 16px 12px;
+  background: linear-gradient(145deg, #152238, #101a2b);
+  border: 1px solid #2c425c;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+}
+
+/* =========================
+   NORMAL KEY BUTTONS
+========================= */
+
+.key {
+  height: 54px;
+  min-width: 35px;
+  flex: 1;
+  max-width: 45px;
+  border: 1px solid #49617d;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #354d69, #263b55);
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #17263b;
+  transition: all 0.15s ease;
+}
+
+/* =========================
+   KEY HOVER EFFECT
+========================= */
+
+.key:hover {
+  background: linear-gradient(135deg, #38bdf8, #0891b2);
+  border-color: #7dd3fc;
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(56, 189, 248, 0.3);
+}
+
+.key:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #17263b;
+}
+
+/* =========================
+   ENTER AND BACKSPACE
+========================= */
+
+.keyboard-row .wide-key {
+  flex: 0 0 70px;
+  width: 70px;
+  min-width: 70px;
+  max-width: none;
+  height: 54px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  background: linear-gradient(135deg, #0891b2, #0369a1);
+  border: 1px solid #38bdf8;
+  color: #ffffff;
+  border-radius: 9px;
+}
+
+/* Special Key Hover */
+
+.keyboard-row .wide-key:hover {
+  background: linear-gradient(135deg, #22d3ee, #0284c7);
+  border-color: #a5f3fc;
+  color: white;
+}
+
+/* =========================
+   KEYBOARD RESULT COLORS
+========================= */
+
+.key.correct {
+  background: linear-gradient(145deg, #22c55e, #15803d);
+  border-color: #4ade80;
+  color: white;
+  box-shadow: 0 3px 0 #14532d;
+}
+
+.key.present {
+  background: linear-gradient(145deg, #facc15, #d97706);
+  border-color: #fde047;
+  color: #172033;
+  box-shadow: 0 3px 0 #92400e;
+}
+
+.key.absent {
+  background: #202d40;
+  border-color: #334155;
+  color: #64748b;
+  box-shadow: 0 3px 0 #111827;
+}
+
+/* =========================
+   KEYBOARD FOCUS
+========================= */
+
+.key:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+/* =========================
+   GAME MODAL
+========================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 9, 20, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.modal {
+  background: #17263b;
+  border: 1px solid #38bdf8;
+  border-radius: 14px;
+  padding: 30px;
+  text-align: center;
+  width: 300px;
+  color: #f1f5f9;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.modal h2 {
+  margin-top: 0;
+  color: #67e8f9;
+}
+
+.modal p {
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+/* =========================
+   RESTART BUTTON
+========================= */
+
+.restart-button {
+  background: linear-gradient(135deg, #0891b2, #0369a1);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+  transition: all 0.2s ease;
+}
+
+.restart-button:hover {
+  background: linear-gradient(135deg, #22d3ee, #0284c7);
+  transform: scale(1.05);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 400px) {
+
+  .header {
+    padding: 20px 10px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+    letter-spacing: 3px;
+  }
+
+  main {
+    gap: 25px;
+    padding: 20px 5px;
+  }
+
+  .game-board {
+    gap: 5px;
+  }
+
+  .row {
+    gap: 5px;
+  }
+
+  .tile {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+  }
+
+  .keyboard {
+    padding: 12px 6px;
+    gap: 8px;
+  }
+
+  .keyboard-row {
+    gap: 4px;
+  }
+
+  .key {
+    height: 48px;
+    min-width: 25px;
+    font-size: 12px;
+    border-radius: 7px;
+  }
+
+  /* Wider ENTER and BACKSPACE */
+
+  .keyboard-row .wide-key {
+    flex: 0 0 62px;
+    width: 62px;
+    min-width: 62px;
+    max-width: none;
+    height: 48px;
+    font-size: 10px;
+  }
+}
